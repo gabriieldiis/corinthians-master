@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Scroll GSAP</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+
+    <section class="video-section" aria-label="Video controlado pelo scroll">
+      <div class="video-container">
+        <video
+          id="scroll-video"
+          src="./assets/camiseta-cor-scroll.mp4"
+          muted
+          playsinline
+          preload="auto">
+        </video>
+        <!-- <div class="video-status" id="video-status" aria-live="polite">
+          Carregando video...
+        </div> -->
+      </div>
+    </section>
+
+    <section class="idols-section" aria-labelledby="idols-title">
+      <div class="idols-sticky">
+        <div class="idols-viewport" aria-label="Galeria horizontal de idolos do Corinthians">
+          <div class="idols-track">
+            <aside class="idols-intro">
+              <span class="idols-kicker">02</span>
+              <h2 id="idols-title">Nossos<br>Idolos</h2>
+              <p>Quem fez.<br>Quem faz.<br>Quem sempre fara.</p>
+              <span class="idols-hint">Arraste para explorar</span>
+            </aside>
+
+            <article class="idol-card" data-idol-image="">
+              <div class="idol-card-image" aria-hidden="true"><img src="assets/scocrates.jpg" alt=""></div>
+              <div class="idol-card-info">
+                <h3>Socrates</h3>
+                <strong>8</strong>
+                <span>Meia</span>
+                <small>1978 - 1984</small>
+              </div>
+            </article>
+
+            <article class="idol-card" data-idol-image="">
+              <div class="idol-card-image" aria-hidden="true"><img src="assets/neto.jpg" alt=""></div>
+              <div class="idol-card-info">
+                <h3>Neto</h3>
+                <strong>10</strong>
+                <span>Meia</span>
+                <small>1989 - 1993</small>
+              </div>
+            </article>
+
+            <article class="idol-card" data-idol-image="">
+              <div class="idol-card-image" aria-hidden="true"><img src="assets/marcelinho-carioca.jpg" alt=""></div>
+              <div class="idol-card-info">
+                <h3>Marcelinho<br>Carioca</h3>
+                <strong>7</strong>
+                <span>Meia</span>
+                <small>1998 - 1999<br>2001 - 2001</small>
+              </div>
+            </article>
+
+            <article class="idol-card" data-idol-image="">
+              <div class="idol-card-image" aria-hidden="true"><img src="assets/wladimir.jpg" alt=""></div>
+              <div class="idol-card-info">
+                <h3>Wladimir</h3>
+                <strong>3</strong>
+                <span>Lateral</span>
+                <small>1972 - 1985</small>
+              </div>
+            </article>
+
+            <article class="idol-card" data-idol-image="">
+              <div class="idol-card-image" aria-hidden="true"><img src="assets/Basilio.jpg" alt=""></div>
+              <div class="idol-card-info">
+                <h3>Basilio</h3>
+                <strong>9</strong>
+                <span>Atacante</span>
+                <small>1965 - 1975</small>
+              </div>
+            </article>            
+            
+          </div>
+        </div>
+
+        <div class="idols-progress" aria-hidden="true">
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

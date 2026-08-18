@@ -1,0 +1,406 @@
+:root {
+  color-scheme: dark;
+  --bg: #10110f;
+  --panel: #181a17;
+  --text: #f5f2ea;
+  --muted: #b9b3a6;
+  --accent: #98d46b;
+  --line: rgba(245, 242, 234, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 20% 8%, rgba(152, 212, 107, 0.16), transparent 30rem),
+    linear-gradient(180deg, #10110f 0%, #171914 48%, #0f1212 100%);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+main {
+  overflow: hidden;
+}
+
+.intro-section,
+.outro-section {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 5rem);
+}
+
+.section-content {
+  width: min(760px, 100%);
+}
+
+.outro-section .section-content {
+  margin-left: auto;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  max-width: 12ch;
+  font-size: clamp(3rem, 7vw, 6.8rem);
+  line-height: 0.94;
+  letter-spacing: 0;
+}
+
+h2 {
+  max-width: 14ch;
+  font-size: clamp(2.6rem, 6vw, 5.6rem);
+}
+
+p {
+  max-width: 64ch;
+  margin: 1.35rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  line-height: 1.7;
+}
+
+
+.video-section {
+  position: relative;
+  height: 100vh;
+}
+
+
+
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+
+video {
+  display: block;
+  width: min(100%);
+  height: min(100%);
+  object-fit: contain;
+  background: #050605;
+  border-radius: 8px;
+}
+
+.video-status {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 4vw, 2rem);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(16, 17, 15, 0.74);
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.video-status.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.idols-section {
+  position: relative;
+  min-height: 100vh;
+  background: #050505;
+  color: #f2f2ee;
+}
+
+.idols-sticky {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 22vw 100%,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px) 0 8% / 100% 68px,
+    #050505;
+}
+
+.idols-sticky::before,
+.idols-sticky::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  opacity: 0.7;
+  z-index: 4;
+}
+
+.idols-sticky::before {
+  left: clamp(1rem, 2.2vw, 2rem);
+}
+
+.idols-sticky::after {
+  right: clamp(1rem, 2.2vw, 2rem);
+}
+
+.idols-intro {
+  position: relative;
+  flex: 0 0 clamp(280px, 24vw, 420px);
+  width: clamp(280px, 24vw, 420px);
+  height: min(68vh, 620px);
+  min-height: 430px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vh, 3rem) clamp(1.35rem, 2.4vw, 2.8rem);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(18, 18, 18, 0.96), rgba(5, 5, 5, 0.98));
+  text-transform: uppercase;
+}
+
+.idols-kicker {
+  display: block;
+  margin-bottom: 1.35rem;
+  color: rgba(242, 242, 238, 0.48);
+  font-family: Impact, "Arial Narrow", sans-serif;
+  font-size: clamp(1.1rem, 1.4vw, 1.55rem);
+  line-height: 1;
+}
+
+.idols-intro h2 {
+  max-width: 6ch;
+  color: #f8f8f3;
+  font-family: Impact, "Arial Narrow", sans-serif;
+  font-size: clamp(3.1rem, 5.4vw, 7.2rem);
+  font-weight: 900;
+  line-height: 0.86;
+}
+
+.idols-intro p {
+  max-width: 18ch;
+  margin-top: 2.2rem;
+  color: rgba(242, 242, 238, 0.78);
+  font-family: Impact, "Arial Narrow", sans-serif;
+  font-size: clamp(0.82rem, 0.85vw, 1rem);
+  line-height: 1.55;
+}
+
+.idols-hint {
+  margin-top: auto;
+  color: rgba(242, 242, 238, 0.56);
+  font-family: Impact, "Arial Narrow", sans-serif;
+  font-size: 0.75rem;
+}
+
+.idols-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.idols-track {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(0.35rem, 0.55vw, 0.7rem);
+  width: max-content;
+  padding: 0 clamp(2rem, 5vw, 5rem) 0 clamp(1.1rem, 2.2vw, 2rem);
+  will-change: transform;
+}
+
+.idol-card {
+  position: relative;
+  flex: 0 0 clamp(260px, 20vw, 380px);
+  width: clamp(260px, 20vw, 380px);
+  height: min(68vh, 620px);
+  min-height: 430px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  background: #121212;
+  isolation: isolate;
+}
+
+.idol-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.22) 44%, rgba(0, 0, 0, 0.88) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.24), transparent 44%, rgba(255, 255, 255, 0.05));
+}
+
+.idol-card-image {
+  position: absolute;
+  inset: 0;
+  filter: grayscale(1) contrast(1.2);
+  opacity: 0.72;
+  background-image: var(
+    --idol-image,
+    none
+  ),
+    radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.18), transparent 5.5rem),
+    linear-gradient(162deg, transparent 0 28%, rgba(235, 235, 230, 0.22) 29% 43%, transparent 44%),
+    linear-gradient(18deg, transparent 0 37%, rgba(245, 245, 240, 0.18) 38% 53%, transparent 54%),
+    radial-gradient(ellipse at 50% 42%, rgba(230, 230, 225, 0.24), transparent 9rem),
+    linear-gradient(180deg, #252525 0%, #101010 68%, #050505 100%);
+  background-size: cover;
+  background-position: center top;
+}
+
+.idol-card-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.idol-card-info {
+  position: absolute;
+  left: clamp(0.8rem, 1vw, 1.15rem);
+  right: clamp(0.8rem, 1vw, 1.15rem);
+  bottom: clamp(0.95rem, 1.4vw, 1.35rem);
+  z-index: 2;
+  display: grid;
+  gap: 0.18rem;
+  text-transform: uppercase;
+}
+
+.idol-card-info h3,
+.idol-card-info strong,
+.idol-card-info span,
+.idol-card-info small {
+  font-family: Impact, "Arial Narrow", sans-serif;
+  letter-spacing: 0;
+}
+
+.idol-card-info h3 {
+  min-height: 2.25rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: clamp(0.96rem, 1vw, 1.2rem);
+  line-height: 0.92;
+}
+
+.idol-card-info strong {
+  color: #f7f7f0;
+  font-size: clamp(3.8rem, 5vw, 6.8rem);
+  line-height: 0.86;
+}
+
+.idol-card-info span,
+.idol-card-info small {
+  color: rgba(242, 242, 238, 0.7);
+  font-size: clamp(0.68rem, 0.7vw, 0.82rem);
+  line-height: 1.22;
+}
+
+.idols-progress {
+  position: absolute;
+  left: clamp(1.1rem, 2.2vw, 2rem);
+  right: clamp(5rem, 12vw, 14rem);
+  bottom: clamp(2rem, 5vh, 4rem);
+  z-index: 5;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.24) 0 42px,
+    transparent 42px 64px
+  );
+}
+
+.idols-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #f2f2ee;
+  transform: scaleX(0.1);
+  transform-origin: left center;
+}
+
+@media (max-width: 760px) {
+  .intro-section,
+  .outro-section {
+    min-height: 88vh;
+  }
+
+  .video-section {
+    height: 100vh;
+    min-height: 100vh;
+  }
+
+  .video-container {
+    padding: 1rem;
+  }
+
+  video {
+    width: 100%;
+    height: min(68vh, 560px);
+  }
+
+  .idols-sticky {
+    min-height: 620px;
+  }
+
+  .idols-intro {
+    flex-basis: 72vw;
+    width: 72vw;
+    min-height: 390px;
+    padding-inline: 1.25rem;
+  }
+
+  .idols-track {
+    padding-right: 18vw;
+  }
+
+  .idol-card {
+    flex-basis: 72vw;
+    width: 72vw;
+    min-height: 390px;
+  }
+
+  .idols-progress {
+    left: 44vw;
+    right: 1.25rem;
+    margin-left: 0;
+  }
+}
