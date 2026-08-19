@@ -396,9 +396,101 @@ const initializePage = async () => {
 
 };
 
+// quem somos
+
+const createAboutAnimation = () => {
+  const section = document.querySelector(".about-section");
+
+  if (!section) return;
+
+  const title = section.querySelector(".about-title");
+  const subtitle = section.querySelector(".about-subtitle");
+  const lines = section.querySelectorAll(".about-line");
+  const description = section.querySelector(".about-description");
+  const button = section.querySelector(".about-button");
+  const pillars = section.querySelectorAll(".about-pillar");
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: section,
+      start: "top 95%",
+      end: "top 25%",
+      toggleActions: "play none none reverse",
+    },
+  });
+
+  tl.from(title, {
+    y: 40,
+    opacity: 0,
+    duration: 0.7,
+    ease: "power3.out",
+  })
+
+  .from(lines, {
+    scaleX: 0,
+    duration: 0.6,
+    ease: "power2.out",
+    transformOrigin: "center",
+  }, "-=0.4")
+
+  .from(subtitle, {
+    y: 15,
+    opacity: 0,
+    duration: 0.45,
+  }, "-=0.35")
+
+  .from([description, button], {
+    y: 25,
+    opacity: 0,
+    duration: 0.55,
+    stagger: 0.12,
+    ease: "power2.out",
+  }, "-=0.2")
+
+  .from(pillars, {
+    y: 45,
+    opacity: 0,
+    duration: 0.65,
+    stagger: 0.12,
+    ease: "power3.out",
+  }, "-=0.2");
+};
+
+
+
+// navbar
+
+/* ======================================================
+   NAVBAR
+====================================================== */
+
+const siteHeader = document.querySelector(".site-header");
+
+const updateNavbar = () => {
+
+  if (!siteHeader) {
+    return;
+  }
+
+  siteHeader.classList.toggle(
+    "is-scrolled",
+    window.scrollY > 40
+  );
+
+};
+
+window.addEventListener(
+  "scroll",
+  updateNavbar,
+  {
+    passive: true
+  }
+);
+
+updateNavbar();
 
 /* ======================================================
    START
 ====================================================== */
-
+createAboutAnimation();
 initializePage();
