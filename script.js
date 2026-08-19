@@ -413,7 +413,7 @@ const createAboutAnimation = () => {
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: section,
-      start: "top 95%",
+      start: "top 100%",
       end: "top 25%",
       toggleActions: "play none none reverse",
     },
